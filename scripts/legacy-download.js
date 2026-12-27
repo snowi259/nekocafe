@@ -1,0 +1,5 @@
+const DOWNLOAD_URL='https://github.com/snowi259/nekocafe/releases/download/26.1221/nekocafe-Setup-x64.exe'; // 安装包真实地址
+const PORTABLE_URL='https://github.com/snowi259/nekocafe/releases/download/26.1221/nekocafe-Windows-x64.zip'; // 便携版真实地址
+const ANDROID_URL='https://github.com/snowi259/nekocafe/releases/download/26.1221/nekocafe-android-arm64.apk'; // Android APK 真实地址
+if(DOWNLOAD_URL && PORTABLE_URL)document.querySelector('#downloadNote').hidden=true;function download(url,name){if(url){location.href=url;return;}document.querySelector('#noticeText').textContent=name+'发布地址尚未配置。';document.querySelector('#notice').showModal();}document.querySelector('#get').onclick=()=>download(DOWNLOAD_URL,'安装包');document.querySelector('#portable').onclick=()=>download(PORTABLE_URL,'便携版');
+document.querySelector('#androidStatus').textContent=ANDROID_URL==='about:blank'?'Android 安装包（.apk）· 待发布':'Android 安装包（.apk）';document.querySelector('#android').onclick=()=>{if(ANDROID_URL==='about:blank'){window.open(ANDROID_URL,'_blank','noopener');return}download(ANDROID_URL,'Android 安装包')};
